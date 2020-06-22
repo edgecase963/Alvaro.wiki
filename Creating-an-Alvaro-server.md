@@ -31,3 +31,16 @@ server.gotData = gotMessage
 
 asyncio.run( server.start() )
 ```
+
+
+### Using SSL
+Alvaro is capable of using SSL for added security.
+
+```
+import alvaro, asyncio
+
+
+server = alvaro.Host("hostname.com", 8888)
+
+asyncio.run( server.start(useSSL=True, sslCert="path/to/cert.crt", sslKey="path/to/key.key") )
+```
