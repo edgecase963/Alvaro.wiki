@@ -32,6 +32,14 @@ server.gotData = gotMessage
 asyncio.run( server.start() )
 ```
 
+Interchangeable functions for a server:
+* `lostClient(client)`
+* `newClient(client)`
+* `gotData(client, data, metaData)`
+* `loggedIn(client, user)`
+* `downloadStarted(client)`
+* `downloadStopped(client)`
+
 
 ### Using SSL
 Alvaro is capable of using SSL for added security.
@@ -42,5 +50,53 @@ import alvaro, asyncio
 
 server = alvaro.Host("hostname.com", 8888)
 
-asyncio.run( server.start(useSSL=True, sslCert="path/to/cert.crt", sslKey="path/to/key.key") )
+asyncio.run(
+            server.start(
+                         useSSL=True,
+                         sslCert="path/to/cert.crt",
+                         sslKey="path/to/key.key"
+                         )
+            )
 ```
+
+
+### Adding users to your server
+There is the option to add users to your server as well. This can make identifying and managing connections somewhat easier.
+When creating a server, Alvaro will also allow you to make logging in a requirement in order to connect.
+
+```
+server = alvaro.Host("localhost", 8888, loginRequired=True)
+
+server.addUser("username", "password123")
+```
+When `loginRequired` is set to `True` each connecting client must also have the `loginRequired` variable set to `True` and a given login must also be provided.
+
+You can change the `loginTimeout` variable if you don't want clients with no login to stay connected for long. The default is `12.`
+```
+server.loginTimeout = 6
+```
+
+
+### Blacklisting
+If too many login attempts are detected, Alvaro will automatically blacklist an IP address. You can change the parameters of this feature to better fit your needs.
+
+The default login attempt limit is 6 attempts. After that, the address will be blacklisted.
+> When an address is blacklisted, the server will immediately disconnect it and refuse future connections
+
+```
+server.defaultBlacklistTime = 600   # in seconds
+
+server.blacklistLimit = 6
+
+server.blacklistThreshold = 1800
+        # The server will only look at login attempts that happened within this time frame.
+        # (within the past 1800 seconds is the default)
+```
+
+It is also possible to manually blacklist an address with the following line:
+
+`server.blacklistIP("127.0.0.1", bTime=600)`
+
+Or if you have a `Client` class:
+
+`client.blacklist(bTime=600)`
