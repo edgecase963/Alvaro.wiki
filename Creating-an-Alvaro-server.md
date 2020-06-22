@@ -60,6 +60,19 @@ asyncio.run(
 ```
 
 
+### Meta-Data
+Alvaro has the ability to transfer `metaData` between nodes. This allows you to send extra chunks of information about data _with_ the data you are sending.
+
+MetaData comes in the form of a dictionary variable and lets you describe what type of information you are sending and/or send extra bits of information alongside your data. This helps immensely with efficiency.
+
+```
+meta = {"From Server?": True,
+        "Is Alive?": True}
+
+client.sendData("My data", metaData=meta)
+```
+
+
 ### Adding users to your server
 There is the option to add users to your server as well. This can make identifying and managing connections somewhat easier.
 When creating a server, Alvaro will also allow you to make logging in a requirement in order to connect.
