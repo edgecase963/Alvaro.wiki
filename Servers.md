@@ -1,4 +1,4 @@
-# Alvaro server usage
+# Alvaro Server Usage
 
 ```
 # Minimal server
