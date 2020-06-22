@@ -2,7 +2,7 @@
 Alvaro also has built-in multithreading support which you can take advantage of for both servers and clients.
 To do so, simply run the `newLoop` function with a given task, like so:
 
-```
+```python
 import alvaro, asyncio
 
 async def testFunc():
@@ -19,7 +19,7 @@ This, unlike a `threading.Thread` thread, will add the given task to the server 
 Note: The function you have assigned should have the `async` tag
 
 The `newLoop` function will create a new asyncio loop and run which ever function you assigned to it in a separate thread. It is also possible to tell Alvaro to automatically run all callbacks, such as `gotData` and `madeConnection` in another thread by changing the `multithreading` variable to `True` in the Host class or Client class:
-```
+```python
 server = alvaro.Host("localhost", 8888, multithreading=True)
 
 client = alvaro.Client(multithreading=True)
@@ -33,7 +33,7 @@ Note: When the `multithreading` variable is set to `True`, it does not use async
 
 The `newLoop` function for both the `Host` and `Client` classes also provides a `finishFunc` option. This function will be executed once the thread has finished its task.
 
-```
+```python
 import alvaro, asyncio
 
 async def testFunc():
