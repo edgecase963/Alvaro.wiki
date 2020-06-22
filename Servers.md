@@ -1,6 +1,6 @@
 # Alvaro Server Usage
 
-```
+```python
 # Minimal server
 import alvaro, asyncio
 
@@ -12,7 +12,7 @@ asyncio.run( server.start() )
 ### Built in functions
 Alvaro is also capable of executing blocks of code that you assign after certain events (such as data being received from a client)
 
-```
+```python
 import alvaro, asyncio
 
 
@@ -44,7 +44,7 @@ Interchangeable functions for a server:
 ### Using SSL
 Alvaro is capable of using SSL for added security.
 
-```
+```python
 import alvaro, asyncio
 
 
@@ -65,7 +65,7 @@ Alvaro has the ability to transfer `metaData` between nodes. This allows you to 
 
 MetaData comes in the form of a dictionary variable and lets you describe what type of information you are sending and/or send extra bits of information alongside your data. This helps immensely with efficiency.
 
-```
+```python
 meta = {"From Server?": True,
         "Is Alive?": True}
 
@@ -77,7 +77,7 @@ client.sendData("My data", metaData=meta)
 There is the option to add users to your server as well. This can make identifying and managing connections somewhat easier.
 When creating a server, Alvaro will also allow you to make logging in a requirement in order to connect.
 
-```
+```python
 server = alvaro.Host("localhost", 8888, loginRequired=True)
 
 server.addUser("username", "password123")
@@ -85,7 +85,7 @@ server.addUser("username", "password123")
 When `loginRequired` is set to `True` each connecting client must also have the `loginRequired` variable set to `True` and a given login must also be provided.
 
 You can change the `loginTimeout` variable if you don't want clients with no login to stay connected for long. The default is `12.`
-```
+```python
 server.loginTimeout = 6
 ```
 
@@ -96,7 +96,7 @@ If too many login attempts are detected, Alvaro will automatically blacklist an 
 The default login attempt limit is 6 attempts. After that, the address will be blacklisted.
 > When an address is blacklisted, the server will immediately disconnect it and refuse future connections
 
-```
+```python
 server.defaultBlacklistTime = 600   # in seconds
 
 server.blacklistLimit = 6
