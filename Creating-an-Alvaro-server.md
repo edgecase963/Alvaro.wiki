@@ -7,3 +7,27 @@ import alvaro, asyncio
 server = Alvaro.Host("localhost", 8888)
 asyncio.run( server.start() )
 ```
+
+
+### Built in functions
+Alvaro is also capable of executing blocks of code that you assign after certain events (such as data being received from a client)
+
+```
+import alvaro, asyncio
+
+
+def gotMessage(client, data, metaData):
+    print( "Message: {}".format(data) )
+
+def newClient(client):
+    print( "New connection from {}".format(client.addr) )
+    client.sendData("Hello, World!")
+
+
+server = alvaro.Host("localhost", 8888)
+
+server.newClient = newClient
+server.gotData = gotMessage
+
+asyncio.run( server.start() )
+```
