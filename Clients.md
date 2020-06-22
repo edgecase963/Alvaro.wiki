@@ -46,3 +46,25 @@ meta = {"From Client?": True,
 
 client.sendData("My data", metaData=meta)
 ```
+
+
+### SSL Client Usage
+```
+import alvaro, asyncio
+from threading import Thread
+
+client = alvaro.Client()
+
+t = lambda: asyncio.run(
+    client.connect("localhost", 8888,
+        useSSL=True,
+        sslCert="my_cert.crt")
+    )
+
+cThread = Thread( target = t )
+cThread.start()
+
+c = client.waitForConnection( timeout=6 )
+```
+
+It is necessary to activate SSL with your client if the server uses SSL
