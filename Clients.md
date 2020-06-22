@@ -1,7 +1,7 @@
 # Alvaro Client Usage
 Alvaro clients are also very easy to use.
 
-```
+```python
 import alvaro, asyncio, threading
 
 client = alvaro.Client()
@@ -19,7 +19,7 @@ if c:
 The `threading` library isn't required, but `client.connect()` is a blocking function. Asyncio is required to run servers and clients in Alvaro, but this is easy to implement into your code.
 
 Getting data with a client is easy too
-```
+```python
 def gotMessage(client, data, metaData):
     print( "Got Message: {}".format(data) )
 
@@ -40,7 +40,7 @@ Alvaro has the ability to transfer `metaData` between nodes. This allows you to 
 
 MetaData comes in the form of a dictionary variable and lets you describe what type of information you are sending and/or send extra bits of information alongside your data. This helps immensely with efficiency.
 
-```
+```python
 meta = {"From Client?": True,
         "Is Alive?": True}
 
@@ -49,7 +49,7 @@ client.sendData("My data", metaData=meta)
 
 
 ### SSL Client Usage
-```
+```python
 import alvaro, asyncio
 from threading import Thread
 
