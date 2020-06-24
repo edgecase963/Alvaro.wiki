@@ -2,6 +2,6 @@
 
 Alvaro is an easy to use networking module based on the asyncio library. It is designed to save you time on your projects without compromising on reliability, security or versatility.
 
-This library makes it possible to start a fully functional server in just a few lines of code. Activated a server or client in Alvaro (even with SSL enabled) is a breeze.
+This library makes it possible to start a fully functional server in just a few lines of code. Activated a server or client in Alvaro (even with SSL enabled) is a breeze, as it does most of the hard work for you.
 
-This library is built for anyone who wishes to use it for their projects. All help and feedback is greatly appreciated.
+This library is open source and built for anyone who wishes to use it for their projects. All help and feedback is greatly appreciated.
