@@ -46,6 +46,7 @@ meta = {"From Client?": True,
 
 client.sendData("My data", metaData=meta)
 ```
+Your meta-data will automatically be formatted to fit the type of variable that it holds while transmitting. Meaning it doesn't matter whether your send a string, integer, float or boolean variable as a meta-data variable, it will come across to the other side as the same type of variable.
 
 
 ### SSL Client Usage
