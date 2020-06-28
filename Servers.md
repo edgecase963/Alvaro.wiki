@@ -58,10 +58,11 @@ asyncio.run(
                          )
             )
 ```
+When a server is using SSL, all clients connecting must have the proper SSL certificate in order to connect. If they don't the connection will be refused.
 
 
 ### Meta-Data
-Alvaro has the ability to transfer `metaData` between nodes. This allows you to send extra chunks of information about data _with_ the data you are sending.
+Alvaro has the ability to transfer `metaData` across a network. This allows you to send extra chunks of information about data _with_ the data you are sending.
 
 MetaData comes in the form of a dictionary variable and lets you describe what type of information you are sending and/or send extra bits of information alongside your data. This helps immensely with efficiency.
 
