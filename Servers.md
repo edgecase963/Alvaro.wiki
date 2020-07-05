@@ -120,7 +120,7 @@ Or if you have a `Client` class:
 When a client sends a large amount of data it may take some time to fully download all of its contents. After the length of the client buffer exceeds `server.download_indication_size`, it will execute the `downloadStarted` function. From there, you can monitor the progress of the download as it moves along.
 
 ```python
-def downloading(client):
+def downloadStarted(client):
     print("Download started...\n")
     while client.downloading:
         dProg = client.getDownloadProgress()
