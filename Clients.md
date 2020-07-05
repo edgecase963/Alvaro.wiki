@@ -69,3 +69,17 @@ c = client.waitForConnection( timeout=6 )
 ```
 
 It is necessary to activate SSL with your client if the server uses SSL
+
+
+## Download Monitoring
+When a server sends a large amount of data it may take some time to fully download all of its contents. After the length of the buffer exceeds `client.download_indication_size`, it will execute the `downloadStarted` function. From there, you can monitor the progress of the download as it moves along.
+
+```python
+def downloadStarted():
+    print("Download started...\n")
+    while client.downloading:
+        dProg = client.getDownloadProgress()
+        sys.stdout.write("\r{}%    ".format( dProg[0]/dProg[1] * 100. ))
+        sys.stdout.flush()
+```
+The function `getDownloadProgress` for a client returns 2 variables: `( <current_buffer>, <target_buffer> )`. Basically, how much it's downloaded so far and the total amount it's trying to download.
