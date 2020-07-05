@@ -9,7 +9,7 @@ asyncio.run( server.start() )
 ```
 
 
-### Built in functions
+## Built in functions
 Alvaro is also capable of executing blocks of code that you assign after certain events (such as data being received from a client)
 
 ```python
@@ -41,7 +41,7 @@ Interchangeable functions for a server:
 * `downloadStopped(client)`
 
 
-### Using SSL
+## Using SSL
 Alvaro is capable of using SSL for added security.
 
 ```python
@@ -61,7 +61,7 @@ asyncio.run(
 When a server is using SSL, all clients connecting must have the proper SSL certificate in order to connect. If they don't the connection will be refused.
 
 
-### Meta-Data
+## Meta-Data
 Alvaro has the ability to transfer `metaData` across a network. This allows you to send extra chunks of information about data _with_ the data you are sending.
 
 MetaData comes in the form of a dictionary variable and lets you describe what type of information you are sending and/or send extra bits of information alongside your data. This helps immensely with efficiency.
@@ -74,7 +74,7 @@ client.sendData("My data", metaData=meta)
 ```
 
 
-### Adding users to your server
+## Adding users to your server
 There is the option to add users to your server as well. This can make identifying and managing connections somewhat easier.
 When creating a server, Alvaro will also allow you to make logging in a requirement in order to connect.
 
@@ -91,7 +91,7 @@ server.loginTimeout = 6
 ```
 
 
-### Blacklisting
+## Blacklisting
 If too many login attempts are detected, Alvaro will automatically blacklist an IP address. You can change the parameters of this feature to better fit your needs.
 
 The default login attempt limit is 6 attempts. After that, the address will be blacklisted.
@@ -114,3 +114,19 @@ It is also possible to manually blacklist an address with the following line:
 Or if you have a `Client` class:
 
 `client.blacklist(bTime=600)`
+
+
+## Download Monitoring
+When a client sends a large amount of data it may take some time to fully download all of its contents. After the length of the client buffer exceeds `server.download_indication_size`, it will execute the `downloadStarted` function. From there, you can monitor the progress of the download as it moves along.
+
+```python
+def downloading(client):
+    print("Download started...\n")
+    while client.downloading:
+        dProg = client.getDownloadProgress()
+        sys.stdout.write("\r{}%    ".format( dProg[0]/dProg[1] * 100. ))
+        sys.stdout.flush()
+```
+The function `getDownloadProgress` for a client returns 2 variables: `( <current_buffer>, <target_buffer> )`. Basically, how much it's downloaded so far and the total amount it's trying to download.
+
+You can modify the `download_indication_size` to execute `downloadStarted` after the buffer for any client reaches which ever amount you specify if the default amount `10240` doesn't feel right for your project.
