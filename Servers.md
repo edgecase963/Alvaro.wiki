@@ -159,18 +159,3 @@ The `_save_vars` variable lies within the `Host` class and is a `list` type.
 # Default _save_vars value:
 self._save_vars = ["blacklist", "loginAttempts"]
 ```
-
-If you experiment around a bit with the `save` and `load` functions of an Alvaro server, you'll notice that they don't block and, instead, pass the function on to the running Asyncio loop to later load/save server information, while your code continues on. This can be an issue if you need to execute more code while also ensuring that the server is loaded/saved _first._
-
-Because of this reason, the `save` and `load` functions now come with **optional blocking**
-
-```python
-server.save("My_Server_Info", password="test321", wait=True)
-print("The server will have been saved for sure before this prints")
-
-server.load("My_Server_Info", password="test321", wait=True)
-print("All of the server information has been loaded")
-```
-**Note:** The `wait` variable is set to `False` by default to save time
-
-Setting the `wait` variable to `True` makes the `load` and `save` functions _blocking_ functions. This is especially useful if you need to ensure that the server is saved or loaded before continuing on with your code.
