@@ -34,13 +34,21 @@ asyncio.run( server.start() )
 ```
 
 Interchangeable functions for a server:
-* `lostClient(client)`
-* `newClient(client)`
-* `gotData(client, data, metaData)`
-* `loggedIn(client, user)`
-* `downloadStarted(client)`
-* `downloadStopped(client)`
-* `serverStarted(server)`
+```python
+server.lostClient(client)   # Used when a connection is lost
+
+server.newClient(client)   # Used when a new connection is made
+
+server.gotData(client, data, metaData)   # Used when the server receives a message
+
+server.loggedIn(client, user)   # Used when a client logs into an account
+
+server.downloadStarted(client)   # Used when a download is initiated
+
+server.downloadStopped(client)   # Used when a download finishes
+
+server.serverStarted(server)   # Used when the server first starts
+```
 
 
 ## Using SSL
