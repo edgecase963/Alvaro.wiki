@@ -40,6 +40,7 @@ Interchangeable functions for a server:
 * `loggedIn(client, user)`
 * `downloadStarted(client)`
 * `downloadStopped(client)`
+* `serverStarted(server)`
 
 
 ## Using SSL
