@@ -140,3 +140,22 @@ def downloadStarted(client):
 The function `getDownloadProgress` for a client returns 2 variables: `( <current_buffer>, <target_buffer> )`. Basically, how much it's downloaded so far and the total amount it's trying to download.
 
 You can modify the `download_indication_size` to execute `downloadStarted` after the buffer for any client reaches which ever amount you specify if the default amount `10240` doesn't feel right for your project.
+
+
+## Saving Server Information
+Alvaro also allows you to save important information that you may want to preserve (such as the blacklist or login attempts) and re-load them after the server starts back up again using the `save` and `load` functions.
+
+Using these features:
+```python
+server.save("My_Server_Info", password="test321")
+
+server.load("My_Server_Info", password="test321")
+```
+
+If, for whatever reason, you want the server to save other variables to that file, you can modify the `_save_vars` variable.
+
+The `_save_vars` variable lies within the `Host` class and is a `list` type.
+```python
+# Default _save_vars value:
+self._save_vars = ["blacklist", "loginAttempts"]
+```
