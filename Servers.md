@@ -144,7 +144,7 @@ You can modify the `download_indication_size` to execute `downloadStarted` after
 Download monitoring is enabled by default, but will add another thread to your program. If you're using this library on a much slower device (such as a Raspberry Pi) and this is a concern to you, you can disable it by changing the `_enable_buffer_monitor` in the server or client classes.
 
 ```python
-server = Host("127.0.0.1", 8888)
+server = alvaro.Host("127.0.0.1", 8888)
 
 server._enable_buffer_monitor = False
 ```
