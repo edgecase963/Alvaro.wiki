@@ -136,6 +136,8 @@ def downloadStarted(client):
         dProg = client.getDownloadProgress()
         sys.stdout.write("\r{}%    ".format( dProg[0]/dProg[1] * 100. ))
         sys.stdout.flush()
+
+server.downloadStarted = downloadStarted
 ```
 The function `getDownloadProgress` for a client returns 2 variables: `( <current_buffer>, <target_buffer> )`. Basically, how much it's downloaded so far and the total amount it's trying to download.
 
