@@ -83,3 +83,11 @@ def downloadStarted():
         sys.stdout.flush()
 ```
 The function `getDownloadProgress` for a client returns 2 variables: `( <current_buffer>, <target_buffer> )`. Basically, how much it's downloaded so far and the total amount it's trying to download.
+
+Download monitoring is enabled by default, but will add another thread to your program. If you're using this library on a much slower device (such as a Raspberry Pi) and this is a concern to you, you can disable it by changing the `_enable_buffer_monitor` in the server or client classes.
+
+```python
+client = alvaro.Client()
+
+client._enable_buffer_monitor = False
+```
