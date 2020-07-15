@@ -141,6 +141,14 @@ The function `getDownloadProgress` for a client returns 2 variables: `( <current
 
 You can modify the `download_indication_size` to execute `downloadStarted` after the buffer for any client reaches which ever amount you specify if the default amount `10240` doesn't feel right for your project.
 
+Download monitoring is enabled by default, but will add another thread to your program. If you're using this library on a much slower device (such as a Raspberry Pi) and this is a concern to you, you can disable it by changing the `_enable_buffer_monitor` in the server or client classes.
+
+```python
+server = Host("127.0.0.1", 8888)
+
+server._enable_buffer_monitor = False
+```
+
 
 ## Saving Server Information
 Alvaro also allows you to save important information that you may want to preserve (such as the blacklist or login attempts) and re-load them after the server starts back up again using the `save` and `load` functions.
