@@ -16,5 +16,6 @@ Other topics for servers:
 * [Blacklisting](https://github.com/edgecase963/Alvaro/wiki/Servers#blacklisting)
 * [Download Monitoring](https://github.com/edgecase963/Alvaro/wiki/Servers#download-monitoring)
 * [Saving Important Information](https://github.com/edgecase963/Alvaro/wiki/Servers#saving-server-information)
+* [Terminal Color-Coding](https://github.com/edgecase963/Alvaro/wiki/Servers#terminal-colors)
 
 Check out how to use a client to connect to a server [here.](https://github.com/edgecase963/Alvaro/wiki/Clients)
