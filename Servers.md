@@ -169,3 +169,15 @@ The `_save_vars` variable lies within the `Host` class and is a `list` type.
 # Default _save_vars value:
 self._save_vars = ["blacklist", "loginAttempts"]
 ```
+
+
+## Terminal Colors
+Servers have the ability to color-code the text that they output - making things a bit easier on the eyes.
+
+This is enabled by default, but you can choose whether or not a server will use this feature by changing the `useTermColors` variable when creating the server.
+
+```python
+server = alvaro.Host("127.0.0.1", 8888, useTermColors=True)
+```
+
+When set to True (default) - but only if verbose is also enabled - text that is printed to the terminal will be color-coded based on what they are telling you.
