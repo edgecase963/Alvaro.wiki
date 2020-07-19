@@ -119,11 +119,15 @@ server.blacklistThreshold = 1800
 
 It is also possible to manually blacklist an address with the following line:
 
-`server.blacklistIP("127.0.0.1", bTime=600)`
+```python
+server.blacklistIP("127.0.0.1", bTime=600)
+```
 
 Or if you have a `Client` class:
 
-`client.blacklist(bTime=600)`
+```python
+client.blacklist(bTime=600)
+```
 
 
 ## Download Monitoring
