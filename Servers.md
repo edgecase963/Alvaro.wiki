@@ -4,7 +4,7 @@
 # Minimal server
 import alvaro, asyncio
 
-server = Alvaro.Host("localhost", 8888)
+server = alvaro.Host("localhost", 8888)
 asyncio.run( server.start() )
 ```
 Check out how to connect to your servers from another location via a client node [here.](https://github.com/edgecase963/Alvaro/wiki/Clients)
