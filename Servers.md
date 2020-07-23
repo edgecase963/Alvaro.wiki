@@ -64,6 +64,8 @@ server = alvaro.Host("localhost", 8888)
 def userLogin(client, user):
     print( "{} has logged in as {}".format(client.addr, user.username) )
 
+server.loggedIn = userLogin
+
 asyncio.run( server.start() )
 ```
 
