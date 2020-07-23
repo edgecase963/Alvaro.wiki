@@ -21,7 +21,9 @@ def gotMessage(client, data, metaData):
     print( "Message: {}".format(data) )
 
 def newClient(client):
-    print( "New connection from {}".format(client.addr) )
+    print( "New connection!" )
+    print( "IP Address: {}".format(client.addr) )
+    print( "Port:       {}".format(client.port) )
     client.sendData("Hello, World!")
 
 
