@@ -24,7 +24,7 @@ def newClient(client):
     print( "New connection!" )
     print( "IP Address: {}".format(client.addr) )
     print( "Port:       {}".format(client.port) )
-    client.sendData("Hello, World!")
+    client.sendData("Thank you for connecting!")
 
 
 server = alvaro.Host("localhost", 8888)
