@@ -54,6 +54,20 @@ server.serverStarted(server)   # Used when the server first starts
 ```
 
 
+Managing user logins:
+```python
+import alvaro, asyncio
+
+
+server = alvaro.Host("localhost", 8888)
+
+def userLogin(client, user):
+    print( "{} has logged in as {}".format(client.addr, user.username) )
+
+asyncio.run( server.start() )
+```
+
+
 ## Using SSL
 Alvaro is capable of using SSL for added security.
 
