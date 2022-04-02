@@ -236,3 +236,50 @@ server = alvaro.Host("127.0.0.1", 8888, useTermColors=True)
 ```
 
 When set to True (default) - but only if verbose is also enabled - text that is printed to the terminal will be color-coded based on what they are telling you.
+
+
+## Basic Server Variables
+```python
+host.running  # boolean
+# Whether or not the server has been started
+
+host.addr  # string
+# The current IP address of the host
+
+host.port  # integer
+# The current port of the host
+
+host.clients  # list
+# A list containing all connected clients
+
+host.verbose  # boolean
+# Whether or not verbose is enabled (prints extra information)
+
+host.loginRequired  # boolean
+# If set to True, the server will disconnect clients that do not log in
+
+host.loginTimeout  # float
+# The amount of time each client is given to verify themself
+
+host.loginDelay  # float
+# The amount of time to intentionally wait before rejection a failed login - helps slow down potential attacks
+
+host.multithreading  # boolean
+# Whether or not multi-threading is currently enabled on this host
+
+host.defaultBlacklistTime  # integer OR float
+# The default time to blacklist an address for invalid logins, too many attempts, etc
+
+host.loginAttempts  # list
+# All recorded login attempts
+# Structure: [<time.time()>, <IP_Address|string>], [<time.time()>, <IP_Address|string>], ...
+
+host.blacklistThreshold  # integer
+# If too many login attempts are made within this threshold, the address will be blacklisted
+
+host.blacklistLimit  # integer
+# The limit to how many times an address can attempt to log into an account and fail
+
+host.useTermColors  # boolean
+# If set to "True", the server will change colors of the text it prints to the terminal - easier on the eyes :)
+```
