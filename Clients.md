@@ -7,9 +7,10 @@ import alvaro, asyncio, threading
 client = alvaro.Client()
 
 t = lambda: asyncio.run(
-        client.connect("localhost",
+    client.connect(
+        "localhost",
         8888,
-        login = (None, None)  # (<username>, <password>)
+        login=(None, None)  # (<username>, <password>)
     )
 )
 
