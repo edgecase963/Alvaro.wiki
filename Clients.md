@@ -138,10 +138,10 @@ client._usr_enc  # boolean
 ## Basic Client Functions
 ```python
 client.disconnect()
-client.sendData(data, metaData=None)  # data should be a string, whereas metaData should be a dictionary
-client.waitForConnection(timeout=None)  # timeout should be a float or integer
-client.waitForLogin(timeout=None)  # timeout should be a float or integer
+client.sendData(data, metaData=None)  # (string, dictionary)
+client.waitForConnection(timeout=None)  # (integer/float)
+client.waitForLogin(timeout=None)  # (integer/float)
 client.getDownloadProgress()
-client.newLoop(task, finishFunc=None)  # both variables should be functions
-client.setUserEncrypt(newValue)  # newValue should be boolean
+client.newLoop(task, finishFunc=None)  # (function, function)
+client.setUserEncrypt(newValue)  # (boolean)
 ```
