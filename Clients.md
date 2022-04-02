@@ -6,7 +6,10 @@ import alvaro, asyncio, threading
 
 client = alvaro.Client()
 
-t = lambda: asyncio.run( client.connect("localhost", 8888) )
+t = lambda: asyncio.run(
+    client.connect("localhost", 8888),
+    login = (None, None)
+)
 
 clientThread = threading.Thread( target = t )
 clientThread.start()
