@@ -22,6 +22,8 @@ c = client.waitForConnection( timeout=6 )
 if c:
     print("Connected!")
 ```
+If you need to log in, you can use `logged_in = client.waitForLogin(timeout=6)` function. `logged_in` will be a boolean variable representing whether or not the login was successful.
+
 The `threading` library isn't required, but `client.connect()` is a blocking function. Asyncio is required to run servers and clients in Alvaro, but this is easy to implement into your code.
 
 Getting data with a client is easy too
