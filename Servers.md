@@ -299,3 +299,13 @@ async host.blacklistIP(addr, bTime=None)  # "bTime" is equal to the amount of se
 async host.start(useSSL=False, sslCert=None, sslKey=None, buffer_limit=65536, ssl_timeout=3)
 # (boolean, string, string, integer, float/integer)
 ```
+
+
+## Basic Connection Functions
+```python
+client.getDownloadProgress()
+client.sendData(data, metaData=None, enc=True)  # (string, dictionary, boolean)
+client.disconnect()
+client.blacklist(bTime=600)  # (integer/float)
+client.logout()
+```
