@@ -133,3 +133,15 @@ client._usr_enc  # boolean
 # Whether or not this client is currently encrypting traffic with the user's password
 # You likely won't need this variable
 ```
+
+
+## Basic Client Functions
+```python
+client.disconnect()
+client.sendData(data, metaData=None)  # data should be a string, whereas metaData should be a dictionary
+client.waitForConnection(timeout=None)  # timeout should be a float or integer
+client.waitForLogin(timeout=None)  # timeout should be a float or integer
+client.getDownloadProgress()
+client.newLoop(task, finishFunc=None)  # both variables should be functions
+client.setUserEncrypt(newValue)  # newValue should be boolean
+```
