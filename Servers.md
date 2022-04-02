@@ -283,3 +283,19 @@ host.blacklistLimit  # integer
 host.useTermColors  # boolean
 # If set to "True", the server will change colors of the text it prints to the terminal - easier on the eyes :)
 ```
+
+
+## Basic Server Functions
+```python
+host.newLoop(self, task, finishFunc=None)  # (function, function)
+host.save(location, password=None)  # (string, string)
+host.load(location, password=None)  # (string, string)
+host.loadUsers()  # First, set the "host.userPath" variable to your directory
+host.saveUsers()
+host.addUser(username, password=None)  # (string, string)
+host.log(text, modifier=None, blinking=False)  # (string, string, boolean)
+
+async host.blacklistIP(addr, bTime=None)  # "bTime" is equal to the amount of seconds to blacklist for
+async host.start(useSSL=False, sslCert=None, sslKey=None, buffer_limit=65536, ssl_timeout=3)
+# (boolean, string, string, integer, float/integer)
+```
