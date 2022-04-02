@@ -10,6 +10,38 @@ asyncio.run( server.start() )
 Check out how to connect to your servers from another location via a client node [here.](https://github.com/edgecase963/Alvaro/wiki/Clients)
 
 
+## Connection Class
+When a server gets a new connection, a message is received or some other function is executed on the server side, the "client" object displayed in this wiki is actually a "Connection" class.
+
+Here are some variables you may need to use with each new connection;
+
+```python
+# "client" = "class Connection()"
+
+client.addr
+# The IP address - string
+
+client.port
+# The port - integer
+
+client.verifiedUser
+# Whether or not this client has logged in - boolean
+
+client.currentUser
+# The user class if this client is logged in - otherwise it's equal to "None"
+
+client.downloading
+# Whether this client is currently sending/receiving a download - boolean
+
+client.server
+# The server (host) class
+
+client._usr_enc
+# Whether or not this client is currently encrypting traffic with the user's password - boolean
+# You likely won't need this variable
+```
+
+
 ## Built in functions
 Alvaro is also capable of executing blocks of code that you assign after certain events (such as data being received from a client)
 
