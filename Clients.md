@@ -35,6 +35,38 @@ Other interchangeable functions for a client:
 * `downloadStopped()`
 
 
+## Basic Client Variables
+```python
+client.connected  # boolean
+# Whether or not the client is currently connected
+
+client.hostAddr  # string
+# The current IP address of the host - None if not connected
+
+client.hostPort  # integer
+# The current port of the host - None if not connected
+
+client.connection_updated  # integer
+# The last timestamp of when the connection status was updated
+
+client.login  # (string, string) or (None, None)
+# The user login information - both are None if this isn't set (sensitive information)
+
+client.multithreading  # boolean
+# Whether or not multi-threading is enabled on this client
+
+client.downloading  # boolean
+# Whether or not this client is currently downloading/receiving a file
+
+client.verifiedUser  # boolean
+# Whether or not this client is logged in
+
+client._usr_enc  # boolean
+# Whether or not this client is currently encrypting traffic with the user's password
+# You likely won't need this variable
+```
+
+
 ### Meta-Data
 Alvaro has the ability to transfer `metaData` between nodes. This allows you to send extra chunks of information about data _with_ the data you are sending.
 
