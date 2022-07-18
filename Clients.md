@@ -129,6 +129,9 @@ client.downloading  # boolean
 client.verifiedUser  # boolean
 # Whether or not this client is logged in
 
+client.currentUser  # User class
+# If the client is not logged in, this variable is `None`
+
 client._usr_enc  # boolean
 # Whether or not this client is currently encrypting traffic with the user's password
 # You likely won't need this variable
