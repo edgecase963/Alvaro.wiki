@@ -9,6 +9,20 @@ asyncio.run( server.start() )
 ```
 Check out how to connect to your servers from another location via a client node [here.](https://github.com/edgecase963/Alvaro/wiki/Clients)
 
+Default server variables:
+```python
+server = alvaro.Host(
+    addr,
+    port,
+    verbose = False,
+    logging = False,
+    logFile = None,
+    loginRequired = False,
+    multithreading = True,
+    useTermColors=True
+)
+```
+
 
 ## Connection Class
 When a server gets a new connection, a message is received or some other function is executed on the server side, the "client" object displayed in this wiki is actually a "Connection" class.
