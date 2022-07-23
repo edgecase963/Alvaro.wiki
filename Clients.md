@@ -26,6 +26,13 @@ If you need to log in, you can use `logged_in = client.waitForLogin(timeout=6)` 
 
 The `threading` library isn't required, but `client.connect()` is a blocking function. Asyncio is required to run servers and clients in Alvaro, but this is easy to implement into your code.
 
+Default client variables:
+```python
+alvaro.Client(
+    multithreading = False
+)
+```
+
 Getting data with a client is easy too
 ```python
 def gotMessage(client, data, metaData):
