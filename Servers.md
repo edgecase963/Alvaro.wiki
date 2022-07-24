@@ -59,14 +59,16 @@ client._usr_enc
 ## Built in functions
 Alvaro is also capable of executing blocks of code that you assign after certain events (such as data being received from a client)
 
+As of version 1.2.0 every interchangeable function should be asynchronous. This helps improve efficiency
+
 ```python
 import alvaro, asyncio
 
 
-def gotMessage(client, data, metaData):
+async def gotMessage(client, data, metaData):
     print( "Message: {}".format(data) )
 
-def newClient(client):
+async def newClient(client):
     print( "New connection!" )
     print( "IP Address: {}".format(client.addr) )
     print( "Port:       {}".format(client.port) )
@@ -84,21 +86,21 @@ asyncio.run( server.start() )
 
 Interchangeable functions for a server:
 ```python
-server.lostClient(client)   # Used when a connection is lost
+async server.lostClient(client)   # Used when a connection is lost
 
-server.newClient(client)   # Used when a new connection is made
+async server.newClient(client)   # Used when a new connection is made
 
-server.gotData(client, data, metaData)   # Used when the server receives a message
+async server.gotData(client, data, metaData)   # Used when the server receives a message
 
-server.loggedIn(client, user)   # Used when a client logs into an account
+async server.loggedIn(client, user)   # Used when a client logs into an account
 
-server.downloadStarted(client)   # Used when a download is initiated
+async server.downloadStarted(client)   # Used when a download is initiated
 
-server.downloadStopped(client)   # Used when a download finishes
+async server.downloadStopped(client)   # Used when a download finishes
 
-server.serverStarted(server)   # Used when the server first starts
+async server.serverStarted(server)   # Used when the server first starts
 
-server.blacklisted(addr)   # Called when an address is blacklisted
+async server.blacklisted(addr)   # Called when an address is blacklisted
 ```
 
 
@@ -109,7 +111,7 @@ import alvaro, asyncio
 
 server = alvaro.Host("localhost", 8888)
 
-def userLogin(client, user):
+async def userLogin(client, user):
     print( "{} has logged in as {}".format(client.addr, user.username) )
 
 server.loggedIn = userLogin
@@ -201,7 +203,7 @@ client.blacklist(bTime=600)
 When a client sends a large amount of data it may take some time to fully download all of its contents. After the length of the client buffer exceeds `server.download_indication_size`, it will execute the `downloadStarted` function. From there, you can monitor the progress of the download as it moves along.
 
 ```python
-def downloadStarted(client):
+async def downloadStarted(client):
     print("Download started...\n")
     while client.downloading:
         dProg = client.getDownloadProgress()
@@ -303,7 +305,7 @@ host.useTermColors  # boolean
 
 ## Basic Server Functions
 ```python
-host.newLoop(self, task, finishFunc=None)  # (function, function)
+host.newLoop(self, task, finishFunc=None)  # (function, function) - runs new loop asynchronously
 host.save(location, password=None)  # (string, string)
 host.load(location, password=None)  # (string, string)
 host.loadUsers()  # First, set the "host.userPath" variable to your directory
