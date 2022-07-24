@@ -97,6 +97,8 @@ server.downloadStarted(client)   # Used when a download is initiated
 server.downloadStopped(client)   # Used when a download finishes
 
 server.serverStarted(server)   # Used when the server first starts
+
+server.blacklisted(addr)   # Called when an address is blacklisted
 ```
 
 
