@@ -32,26 +32,32 @@ alvaro.Client(
     multithreading = False
 )
 ```
+When `multithreading` is set to True, Alvaro will use the `client.newLoop` function to execute each interchangeable function.
 
 Getting data with a client is easy too
 ```python
-def gotMessage(client, data, metaData):
+async def gotMessage(data, metaData):
     print( "Got Message: {}".format(data) )
 
 client.gotData = gotMessage
 ```
 
-Other interchangeable functions for a client:
-* `madeConnection()`
-* `lostConnection()`
-* `loggedIn()`
-* `gotData(client, data, metaData)`
-* `downloadStarted()`
-* `downloadStopped()`
+### Interchangeable Functions
+Each interchangeable function for a client is asynchronous
+```python
+async client.madeConnection()
+async client.lostConnection()
+async client.loggedIn()
+async client.gotData(data, metaData)
+async client.downloadStarted()
+async client.downloadStopped()
+```
 
 
 ### Meta-Data
 Alvaro has the ability to transfer `metaData` between nodes. This allows you to send extra chunks of information about data _with_ the data you are sending.
+
+*No variable in either the `data` field or the `metaData` field should be a set!*
 
 MetaData comes in the form of a dictionary variable and lets you describe what type of information you are sending and/or send extra bits of information alongside your data. This helps immensely with efficiency.
 
@@ -90,7 +96,7 @@ It is necessary to activate SSL with your client if the server uses SSL
 When a server sends a large amount of data it may take some time to fully download all of its contents. After the length of the buffer exceeds `client.download_indication_size`, it will execute the `downloadStarted` function. From there, you can monitor the progress of the download as it moves along.
 
 ```python
-def downloadStarted():
+async def downloadStarted():
     print("Download started...\n")
     while client.downloading:
         dProg = client.getDownloadProgress()
@@ -152,6 +158,6 @@ client.sendData(data, metaData=None)  # (string, dictionary)
 client.waitForConnection(timeout=None)  # (integer/float)
 client.waitForLogin(timeout=None)  # (integer/float)
 client.getDownloadProgress()
-client.newLoop(task, finishFunc=None)  # (function, function)
+client.newLoop(task, finishFunc=None)  # (function, function) - must be asynchronous
 client.setUserEncrypt(newValue)  # (boolean)
 ```
