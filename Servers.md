@@ -84,7 +84,8 @@ server.gotData = gotMessage
 asyncio.run( server.start() )
 ```
 
-Interchangeable functions for a server:
+### Interchangeable Functions
+Every interchangeable function for a server is asynchronous!
 ```python
 async server.lostClient(client)   # Used when a connection is lost
 
