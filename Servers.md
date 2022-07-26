@@ -254,6 +254,32 @@ This is enabled by default, but you can choose whether or not a server will use 
 server = alvaro.Host("127.0.0.1", 8888, useTermColors=True)
 ```
 
+## Server Logging
+When you set the verbose option to `True`, a server will print out information to the terminal using the `server.log` function. You can also use this function to manually log extra information (example shown below)
+```python
+server.log(
+    "My text",
+    modifier = "green",
+    blinking = False
+)
+```
+The modifiers are taken from the `server.termColors` dictionary. This gives you the following modifier options:
+```python
+"end": "\033[0m",
+"bold": "\033[1m",
+"italic": "\033[3m",
+"underline": "\033[4m",
+"blinking": "\033[5m",
+"highlight": "\033[7m",
+"red": "\033[31m",
+"green": "\033[32m",
+"yellow": "\033[33m",
+"blue": "\033[34m",
+"white": "\033[37m",
+"grey_bg": "\033[40m",
+"red_bg": "\033[41m",
+```
+
 When set to True (default) - but only if verbose is also enabled - text that is printed to the terminal will be color-coded based on what they are telling you.
 
 
