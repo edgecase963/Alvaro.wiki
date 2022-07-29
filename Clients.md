@@ -29,7 +29,8 @@ The `threading` library isn't required, but `client.connect()` is a blocking fun
 Default client variables:
 ```python
 alvaro.Client(
-    multithreading = False
+    multithreading = False,
+    verbose = False
 )
 ```
 When `multithreading` is set to True, Alvaro will use the `client.newLoop` function to execute each interchangeable function.
