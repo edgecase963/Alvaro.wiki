@@ -18,7 +18,7 @@ server = alvaro.Host(
     logging = False,
     logFile = None,
     loginRequired = False,
-    multithreading = True,
+    multithreading = True,  # Not recommended
     useTermColors=True
 )
 ```
