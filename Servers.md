@@ -231,7 +231,7 @@ Alvaro also allows you to save important information that you may want to preser
 
 Using these features:
 ```python
-server.save("My_Server_Info", password="test321")
+server.save("My_Server_Info", password="test321", include_users=True)
 
 server.load("My_Server_Info", password="test321")
 ```
@@ -333,7 +333,7 @@ host.useTermColors  # boolean
 ## Basic Server Functions
 ```python
 host.newLoop(self, task, finishFunc=None)  # (function, function) - runs new loop asynchronously
-host.save(location, password=None)  # (string, string)
+host.save(location, password=None, include_users=True)  # (string, string)
 host.load(location, password=None)  # (string, string)
 host.loadUsers()  # First, set the "host.userPath" variable to your directory
 host.saveUsers()
